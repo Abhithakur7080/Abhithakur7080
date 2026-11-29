@@ -29,26 +29,6 @@
 
 ---
 
-## 🗂️ Repository Directory Structure
-
-This repository is modularly organized into dedicated sections for easy navigation:
-
-```
-├── 📁 portfolio/        # Personal developer portfolio website (HTML5, Modern CSS, Three.js, Vanta)
-├── 📁 resume/           # ATS 95+ score resume (PDFs & LaTeX source code)
-├── 📁 linkedin/         # Official LinkedIn profile snapshot and verified career history
-└── 📁 github-profile/   # GitHub Profile README assets, animations, and badges
-```
-
-| Section | Directory | Purpose |
-| :--- | :--- | :--- |
-| **🌐 Portfolio Website** | [`portfolio/`](./portfolio/) | Source code deployed live at [abhithakur7080.github.io/Abhithakur7080](https://abhithakur7080.github.io/Abhithakur7080/) |
-| **📄 ATS Résumé** | [`resume/`](./resume/) | Machine-parsable ATS-compliant resume ([PDF](./resume/Abhijeet_resume.pdf) & [LaTeX Source](./resume/main.tex)) |
-| **💼 LinkedIn Profile** | [`linkedin/`](./linkedin/) | Verified career snapshot, skills list, and [Profile.pdf](./linkedin/Profile.pdf) |
-| **🐙 GitHub Profile Assets** | [`github-profile/`](./github-profile/) | Banner gifs, snake contribution animation SVG, and templates |
-
----
-
 ## 👨‍💻 About Me
 
 <div align="center">
