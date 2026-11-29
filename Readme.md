@@ -22,7 +22,7 @@
   <a href="mailto:abhijeetkumar431323@gmail.com">
     <img src="https://img.shields.io/badge/Gmail-EA4335?style=for-the-badge&logo=gmail&logoColor=white&labelColor=1a1d27" alt="Gmail" />
   </a>
-  <a href="./resume/Abhijeet_resume.pdf" target="_blank">
+  <a href="./resume/Abhijeet_Kumar_Resume.pdf" target="_blank">
     <img src="https://img.shields.io/badge/Résumé_PDF-7C6FFF?style=for-the-badge&logo=adobeacrobatreader&logoColor=white&labelColor=1a1d27" alt="Resume" />
   </a>
 </p>

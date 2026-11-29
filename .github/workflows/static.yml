@@ -47,8 +47,9 @@ jobs:
           # Deploy linkedin folder
           mkdir -p _site/linkedin
           cp -r linkedin/* _site/linkedin/
-          # Keep root Abhijeet_resume.pdf for backward compatibility
-          cp resume/Abhijeet_resume.pdf _site/ 2>/dev/null || true
+          # Deploy root Abhijeet_Kumar_Resume.pdf and alias for backward compatibility
+          cp resume/Abhijeet_Kumar_Resume.pdf _site/ 2>/dev/null || true
+          cp resume/Abhijeet_Kumar_Resume.pdf _site/Abhijeet_resume.pdf 2>/dev/null || true
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

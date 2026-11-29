@@ -3,7 +3,7 @@
   <p>Production-ready ATS-optimized résumé with LaTeX source code (Score 95+ Standard).</p>
 
   <p>
-    <a href="./Abhijeet_resume.pdf" target="_blank">
+    <a href="./Abhijeet_Kumar_Resume.pdf" target="_blank">
       <img src="https://img.shields.io/badge/Download-Resume_PDF-7C6FFF?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="Download PDF" />
     </a>
     <img src="https://img.shields.io/badge/ATS_Score-95+_Optimized-brightgreen?style=for-the-badge" alt="ATS Score" />
@@ -26,8 +26,7 @@
 
 | File | Type | Description |
 | :--- | :--- | :--- |
-| **`Abhijeet_resume.pdf`** | PDF Document | Primary production resume PDF referenced across web platforms. |
-| **`Abhijeet_Kumar_Resume.pdf`** | PDF Document | Explicitly named resume PDF suitable for formal file submissions. |
+| **`Abhijeet_Kumar_Resume.pdf`** | PDF Document | Production ATS-compliant resume PDF (Score 95+). |
 | **`main.tex`** | LaTeX Source | High-quality, clean LaTeX code for updating and rebuilding the CV. |
 
 ---
@@ -44,8 +43,8 @@ cd resume
 # Compile LaTeX into PDF
 pdflatex main.tex
 
-# Sync compiled PDF to Abhijeet_resume.pdf
-cp main.pdf Abhijeet_resume.pdf
+# Output compiles to Abhijeet_Kumar_Resume.pdf
+cp main.pdf Abhijeet_Kumar_Resume.pdf
 ```
 
 ### Option 2: Overleaf (Cloud)

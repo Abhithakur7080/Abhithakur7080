@@ -44,7 +44,7 @@ portfolio/
 ├── style.css             # Theme variables, layouts, animations, media queries
 ├── script.js             # Three.js / Vanta init, tilt configs, contact handler, filters
 ├── profile.png           # Developer avatar image
-├── Abhijeet_resume.pdf   # Direct CV download bundled with the portfolio
+├── Abhijeet_Kumar_Resume.pdf   # Direct CV download bundled with the portfolio
 └── README.md             # Documentation & setup instructions
 ```
 
