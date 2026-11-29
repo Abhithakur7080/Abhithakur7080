@@ -42,20 +42,21 @@ const CONFIG = {
   ownerEmail: "abhijeetkumar431323@gmail.com",
   ownerPhone: "+91-6200431323",
   ownerLocation: "India",
-  skills:     "React.js, Redux Toolkit, TypeScript, Node.js, Express.js, MongoDB, Firebase, Socket.IO, Redis, Tailwind CSS, Shadcn UI, Bootstrap, Git, Python",
-  projects:   "The Book Store (MERN + Stripe), Streamzilla (Video Streaming)",
-  experience: "Full Stack Engineer at Groove Innovations | React.js Teaching Assistant at Sunrise Mentors Pvt. Ltd.",
-  education:  "B.Tech in Electrical Engineering (Ideal Institute of Engineering) | Full Stack Web Development Certification (Coding Ninjas)",
+  skills:     "React.js, Next.js, Redux Toolkit, TypeScript, Node.js, Express.js, FastAPI, Claude AI API, OpenAI API, MongoDB, PostgreSQL, Redis, Tailwind CSS, Shadcn UI, Docker, Git, Jest",
+  projects:   "The Book Store (MERN + Claude AI + Stripe), Streamzilla (Video Streaming with Redux Toolkit)",
+  experience: "Full Stack Engineer at Groove Innovations Pvt. Ltd. | React.js Teaching Assistant at Sunrise Mentors Pvt. Ltd. (Coding Ninjas)",
+  education:  "B.Tech in Electrical Engineering (Ideal Institute of Engineering, CGPA: 8.18) | Full Stack Web Development Certification (Coding Ninjas)",
   github:     "https://github.com/abhithakur7080",
   linkedin:   "https://linkedin.com/in/abhijeet-kumar-76863217a",
 
   /* ── Typewriter text pool ── */
   typewriterPhrases: [
     "full stack apps.",
-    "React.js UIs.",
-    "scalable backends.",
-    "with TypeScript.",
-    "with Node.js & MongoDB.",
+    "scalable microfrontends.",
+    "Generative AI workflows.",
+    "high-performance APIs.",
+    "with React.js & Next.js.",
+    "with TypeScript & Node.js.",
   ],
 
   /* ── EmailJS credentials ──
