@@ -44,6 +44,16 @@
 
 ---
 
+## 🚀 High-Engagement Content & Posts
+
+| Topic | File | Description |
+| :--- | :--- | :--- |
+| **Client-Server & System Design** | [`posts/client-server-model.md`](./posts/client-server-model.md) | High-reach LinkedIn post breakdowns, hooks, and engagement CTA |
+| **System Design Deep-Dive Guide** | [`../system-design/client-server-model.md`](../system-design/client-server-model.md) | In-depth technical architecture blueprint and interview guide |
+
+---
+
 ## 📁 Files in This Directory
 
 - **`Profile.pdf`**: Official PDF export downloaded directly from LinkedIn containing complete verified work history, education, and endorsements.
+- **`posts/`**: Formatted LinkedIn post copy optimized for engagement, comments, and visibility.

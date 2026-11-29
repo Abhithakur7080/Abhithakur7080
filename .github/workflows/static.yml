@@ -47,6 +47,9 @@ jobs:
           # Deploy linkedin folder
           mkdir -p _site/linkedin
           cp -r linkedin/* _site/linkedin/
+          # Deploy system-design folder
+          mkdir -p _site/system-design
+          cp -r system-design/* _site/system-design/
           # Deploy root Abhijeet_Kumar_Resume.pdf and alias for backward compatibility
           cp resume/Abhijeet_Kumar_Resume.pdf _site/ 2>/dev/null || true
           cp resume/Abhijeet_Kumar_Resume.pdf _site/Abhijeet_resume.pdf 2>/dev/null || true
