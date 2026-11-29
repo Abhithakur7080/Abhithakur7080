@@ -1,0 +1,210 @@
+%-------------------------
+% Resume in Latex
+% Author : Abhijeet Kumar
+% Optimized for ATS (Applicant Tracking Systems) - Score 95+ Standard
+%------------------------
+
+\documentclass[letterpaper,10pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+
+% Ensure that generated PDF is machine readable / ATS parsable
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\footskip}{4.0pt}
+
+% Adjust margins to fit optimal 1-page layout safely within printable area
+\addtolength{\oddsidemargin}{-0.6in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1.19in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.3in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-8pt}\raggedright\large\bfseries
+}{}{0em}{}[\color{black}\titlerule \vspace{-7pt}]
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{1.0\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & \textbf{\small #2} \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubSubheading}[2]{
+    \item
+    \begin{tabular*}{1.0\textwidth}{l@{\extracolsep{\fill}}r}
+      \textit{\small#1} & \textit{\small #2} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{1.0\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & \textbf{\small #2}\\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+
+% Standard ATS-friendly bullet symbols (Unicode text bullets)
+\renewcommand\labelitemi{\raisebox{0.15ex}{\tiny\textbullet}}
+\renewcommand\labelitemii{\raisebox{0.15ex}{\tiny\textbullet}}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.0in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-9pt}}
+
+% PDF metadata configuration for ATS engines and PDF readers
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    filecolor=black,      
+    urlcolor=black,
+    pdftitle={Abhijeet Kumar - Full Stack Engineer Resume},
+    pdfauthor={Abhijeet Kumar},
+    pdfsubject={Full Stack Engineer Resume},
+    pdfkeywords={Full Stack Engineer, React.js, Next.js, Node.js, TypeScript, JavaScript, Generative AI, Claude AI, OpenAI API, LangChain, MongoDB, Express.js, Redux Toolkit, Tailwind CSS, RESTful APIs, Git, Docker, Jest}
+}
+
+%-------------------------------------------
+%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+    {\Huge \textbf{Abhijeet Kumar}} \\ \vspace{2pt}
+    {\large Full Stack Engineer} \\ \vspace{4pt}
+    \small
+    India \ \textbar\ \ 
+    \href{tel:+916200431323}{+91-6200431323} \ \textbar\ \ 
+    \href{mailto:abhijeetkumar431323@gmail.com}{abhijeetkumar431323@gmail.com} \\ \vspace{2pt}
+    \href{https://www.linkedin.com/in/abhijeet-kumar-76863217a/}{linkedin.com/in/abhijeet-kumar-76863217a} \ \textbar\ \ 
+    \href{https://github.com/abhithakur7080}{github.com/abhithakur7080} \ \textbar\ \ 
+    \href{https://abhijeet-kumar-7080-portfolio.netlify.app}{abhijeet-kumar-portfolio}
+\end{center}
+
+%-----------PROFILE SUMMARY-------
+\section{Summary}
+\resumeSubHeadingListStart
+\resumeItem{Full Stack Engineer with 2+ years of experience engineering high-performance web applications and AI-integrated solutions using React.js, Next.js, Node.js, Express.js, and MongoDB. Specialized in microfrontend architecture, centralized state management with Redux Toolkit, and scalable RESTful API design with Generative AI (Claude and OpenAI APIs). Experienced React.js Teaching Assistant mentoring 1500+ developers, auditing 500+ codebases, and sustaining a 98\% resolution satisfaction rating across 50+ cohorts.}
+\resumeSubHeadingListEnd
+
+%-----------TECHNICAL SKILLS-----------
+\section{Skills}
+\begin{itemize}[leftmargin=0.12in, label={}]
+\small{\item{
+\textbf{Programming Languages}: JavaScript (ES6+), TypeScript, Python, SQL, HTML5, CSS3 \\
+\textbf{Frontend Technologies}: React.js, Next.js, Redux Toolkit, TanStack Query, Tailwind CSS, Vite, SCSS, Shadcn UI \\
+\textbf{Backend \& AI}: Node.js, Express.js, RESTful APIs, Generative AI (Claude API, OpenAI API), LangChain, WebSockets \\
+\textbf{Databases \& Cloud}: MongoDB, PostgreSQL, Redis, Supabase, Firebase, AWS (S3, EC2 basics) \\
+\textbf{DevOps \& Tooling}: Git, GitHub Actions, Docker, CI/CD Pipelines, Postman, Linux, Vercel \\
+\textbf{Methodologies \& Testing}: Unit Testing (Jest), Agile/Scrum, Microfrontends, System Design, RAG Integration
+}}
+\end{itemize}
+
+%-----------WORK EXPERIENCE-----------
+\section{Experience}
+\resumeSubHeadingListStart
+
+\resumeSubheading
+{Groove Innovations Pvt. Ltd.}{06/2025 -- Present}
+{Full Stack Engineer}{Remote}
+\resumeItemListStart
+\resumeItem{Architected modular microfrontends and a reusable component library using React.js, Vite, and Redux Toolkit, lifting feature release velocity by 30\% and cutting code duplication by 35\%.}
+\resumeItem{Integrated Generative AI workflows with Claude and OpenAI APIs (streaming responses, prompt engineering), automating user tasks and cutting manual operations by 35\%.}
+\resumeItem{Optimized client-side rendering and asset bundling, cutting production build times by 40\% and boosting Lighthouse performance from 71 to 94.}
+\resumeItem{Co-designed and deployed 15+ secure RESTful API endpoints in Node.js and Express.js, handling 50K+ daily requests with 99.9\% uptime.}
+\resumeItem{Spearheaded Agile sprint ceremonies for a team of 4 engineers, conducting 100+ code reviews and reducing post-release bug reports by 25\%.}
+\resumeItemListEnd
+
+\resumeSubheading
+{Sunrise Mentors Pvt. Ltd.}{11/2023 -- 06/2025}
+{React.js Teaching Assistant}{Remote}
+\resumeItemListStart
+\resumeItem{Mentored 1500+ aspiring engineers in React.js, JavaScript (ES6+), and frontend architecture across 50+ intensive cohorts.}
+\resumeItem{Investigated and resolved 3500+ technical queries regarding async state management, custom hooks, and memory leaks with a 95\% resolution rate.}
+\resumeItem{Audited 500+ full stack web applications, elevating student project completion and clean-code pass rates by 35\%.}
+\resumeItem{Conducted 1-on-1 technical debugging sessions with a 98\% satisfaction rating, authoring 15+ guides on Redux middleware and DOM optimization.}
+\resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+%-----------PROJECTS-----------
+\section{Projects}
+\resumeSubHeadingListStart
+
+\resumeProjectHeading
+{\textbf{The Book Store} \ \textbar\ \ 
+\href{https://github.com/Abhithakur7080/bookstore}{\underline{GitHub}} \ \textbar\ \ 
+\emph{React.js, Node.js, TypeScript, Claude API, MongoDB, Stripe, Tailwind CSS}}{06/2024 -- 07/2024}
+\resumeItemListStart
+\resumeItem{Architected a full stack e-commerce web application with React.js, Node.js, and MongoDB, handling 500+ product SKUs with role-based JWT auth.}
+\resumeItem{Integrated Claude AI API to build an intelligent conversational book recommendation engine with semantic search, lifting checkout conversion by 22\%.}
+\resumeItem{Integrated Stripe payment processing and automated webhooks, achieving 99.9\% transaction reliability during order checkout.}
+\resumeItem{Decreased API response latency by 80\% using Redux Toolkit Query caching, and elevated Lighthouse performance to 96+ via Tailwind CSS.}
+\resumeItemListEnd
+
+\resumeProjectHeading
+{\textbf{Streamzilla} \ \textbar\ \ 
+\href{https://github.com/Abhithakur7080/streamzilla}{\underline{GitHub}} \ \textbar\ \ 
+\emph{React.js, Node.js, Express.js, MongoDB, Redux Toolkit, Tailwind CSS}}{03/2024 -- 04/2024}
+\resumeItemListStart
+\resumeItem{Engineered a video streaming web application with React.js and Node.js supporting chunked uploads for 100+ video files with 0\% playback lag.}
+\resumeItem{Designed 10+ RESTful API endpoints with Express.js and MongoDB to stream video metadata and process 5,000+ interactive user actions.}
+\resumeItem{Implemented Redux Toolkit for centralized state management, eliminating prop drilling and reducing redundant component re-renders by 50\%.}
+\resumeItem{Crafted an accessible, mobile-first responsive UI using Tailwind CSS, boosting cross-device user session duration by 40\%.}
+\resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+%-----------EDUCATION-----------
+\section{Education}
+\resumeSubHeadingListStart
+
+\resumeSubheading
+{Ideal Institute of Engineering, Kalyani (CGPA: 8.18)}{07/2017 -- 07/2021}
+{Bachelor of Technology in Electrical Engineering}{Kalyani, West Bengal}
+
+\resumeSubheading
+{CodingNinjas (Sunrise Mentors)}{11/2022 -- 08/2024}
+{Full Stack Web Development Certification Program}{Remote}
+
+\resumeSubHeadingListEnd
+
+\end{document}

@@ -1,5 +1,5 @@
 <div align="center" style="background-color: #222;">
-<img   src="./newGif.gif" alt="my-gif" />
+<img src="./github-profile/newGif.gif" alt="my-gif" />
 </div>
 
 <h1 align="center">
@@ -77,10 +77,29 @@
 </p>
 
 <p align="center">
- <img width="1000" src="github-snake.svg" alt="snake"/>
+ <img width="1000" src="./github-profile/github-snake.svg" alt="snake"/>
 </p>
 
 ### ✍️ Random Dev Quote
 <p align="center">
     <img src="https://quotes-github-readme.vercel.app/api?type=horizontal&theme=radical"/>
 </p>
+
+---
+
+## 🗂️ Repository Structure
+
+```
+├── 📁 portfolio/        # Personal developer portfolio website (HTML, CSS, JS, Assets)
+├── 📁 resume/           # ATS 95+ score resume (PDFs and LaTeX source code)
+├── 📁 linkedin/         # Official LinkedIn profile snapshot and career summary
+└── 📁 github-profile/   # GitHub Profile README templates, gifs, and contribution animations
+```
+
+| Section | Directory | Description |
+| :--- | :--- | :--- |
+| **🌐 Portfolio** | [`portfolio/`](./portfolio/) | Live website source code deployed to [GitHub Pages](https://abhithakur7080.github.io/Abhithakur7080/) |
+| **📄 Résumé** | [`resume/`](./resume/) | Machine-parsable ATS resume in PDF (`Abhijeet_resume.pdf`) and LaTeX (`main.tex`) |
+| **💼 LinkedIn** | [`linkedin/`](./linkedin/) | Career summary & verified profile snapshot (`Profile.pdf`) |
+| **🐙 GitHub Profile** | [`github-profile/`](./github-profile/) | Profile assets, snake SVG animation, and templates |
+
