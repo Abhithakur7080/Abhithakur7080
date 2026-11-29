@@ -28,28 +28,28 @@ True — but in System Design, that's just 𝟭𝟬% 𝗼𝗳 𝘁𝗵𝗲 𝗶�
 𝗛𝗲𝗿𝗲 𝗶𝘀 𝘄𝗵𝗮𝘁 𝗿𝗲𝗮𝗹𝗹𝘆 𝗵𝗮𝗽𝗽𝗲𝗻𝘀 𝘂𝗻𝗱𝗲𝗿 𝘁𝗵𝗲 𝗵𝗼𝗼𝗱 𝗶𝗻 𝗺𝗼𝗱𝗲𝗿𝗻 𝗰𝗹𝗶𝗲𝗻𝘁-𝘀𝗲𝗿𝘃𝗲𝗿 𝗮𝗿𝗰𝗵𝗶𝘁𝗲𝗰𝘁𝘂𝗿𝗲:
 
 ───────────────
-𝟭️⃣ 𝗧𝗛𝗘 𝗜𝗗𝗘𝗡𝗧𝗜𝗧𝗬 𝗟𝗢𝗢𝗞𝗨𝗣 (𝗗𝗡𝗦)
+1️⃣ 𝗧𝗛𝗘 𝗜𝗗𝗘𝗡𝗧𝗜𝗧𝗬 𝗟𝗢𝗢𝗞𝗨𝗣 (𝗗𝗡𝗦)
 Your browser has no idea where "netflix.com" lives.
 It queries a DNS server to resolve the human-readable domain into an IP address (e.g., 198.51.100.4).
 
-𝟮️⃣ 𝗧𝗛𝗘 𝗧𝗥𝗔𝗙𝗙𝗜𝗖 𝗖𝗢𝗣 (𝗟𝗢𝗔𝗗 𝗕𝗔𝗟𝗔𝗡𝗖𝗘𝗥)
+2️⃣ 𝗧𝗛𝗘 𝗧𝗥𝗔𝗙𝗙𝗜𝗖 𝗖𝗢𝗣 (𝗟𝗢𝗔𝗗 𝗕𝗔𝗟𝗔𝗡𝗖𝗘𝗥)
 High-traffic apps don't connect you directly to a server.
 A Load Balancer intercepts your request and routes it using strategies like:
 • 𝗥𝗼𝘂𝗻𝗱 𝗥𝗼𝗯𝗶𝗻 (sequential distribution)
 • 𝗟𝗲𝗮𝘀𝘁 𝗖𝗼𝗻𝗻𝗲𝗰𝘁𝗶𝗼𝗻𝘀 (routes to the least busy server)
 • 𝗜𝗣 𝗛𝗮𝘀𝗵𝗶𝗻𝗴 (keeps sessions sticky)
 
-𝟯️⃣ 𝗧𝗛𝗘 𝗦𝗣𝗘𝗘𝗗 𝗟𝗔𝗬𝗘𝗥 (𝟰-𝗧𝗜𝗘𝗥 𝗖𝗔𝗖𝗛𝗜𝗡𝗚)
+3️⃣ 𝗧𝗛𝗘 𝗦𝗣𝗘𝗘𝗗 𝗟𝗔𝗬𝗘𝗥 (𝟰-𝗧𝗜𝗘𝗥 𝗖𝗔𝗖𝗛𝗜𝗡𝗚)
 Before hitting the database, your request checks:
 • 𝗕𝗿𝗼𝘄𝘀𝗲𝗿 𝗖𝗮𝗰𝗵𝗲 (cached CSS, JS, images)
 • 𝗖𝗗𝗡 (Edge servers physically closest to you)
 • 𝗦𝗲𝗿𝘃𝗲𝗿-𝘀𝗶𝗱𝗲 𝗜𝗻-𝗠𝗲𝗺𝗼𝗿𝘆 𝗖𝗮𝗰𝗵𝗲 (Redis / Memcached for popular data)
 
-𝟰️⃣ 𝗦𝗧𝗔𝗧𝗘𝗟𝗘𝗦𝗦 𝗖𝗢𝗠𝗣𝗨𝗧𝗘
+4️⃣ 𝗦𝗧𝗔𝗧𝗘𝗟𝗘𝗦𝗦 𝗖𝗢𝗠𝗣𝗨𝗧𝗘
 Modern web servers are stateless. They don't store your session in memory.
 Why? Because if Server A crashes, Server B can handle your next request instantly without missing a beat.
 
-𝟱️⃣ 𝗥𝗘𝗔𝗟-𝗧𝗜𝗠𝗘 𝗗𝗨𝗔𝗟𝗜𝗧𝗬: 𝗥𝗘𝗦𝗧 𝗩𝗦. 𝗪𝗘𝗕𝗦𝗢𝗖𝗞𝗘𝗧𝗦
+𝗥𝗘𝗔𝗟-𝗧𝗜𝗠𝗘 𝗗𝗨𝗔𝗟𝗜𝗧𝗬: 𝗥𝗘𝗦𝗧 𝗩𝗦. 𝗪𝗘𝗕𝗦𝗢𝗖𝗞𝗘𝗧𝗦
 • 𝗙𝗲𝘁𝗰𝗵𝗶𝗻𝗴 𝗮𝗻 𝗮𝗰𝗰𝗼𝘂𝗻𝘁 𝗽𝗿𝗼𝗳𝗶𝗹𝗲? Traditional synchronous HTTP request-response.
 • 𝗟𝗶𝘃𝗲 𝗰𝗵𝗮𝘁, 𝗹𝗶𝘃𝗲 𝘀𝘁𝗼𝗰𝗸 𝘁𝗶𝗰𝗸𝗲𝗿, 𝗼𝗿 𝗼𝗻𝗹𝗶𝗻𝗲 𝗴𝗮𝗺𝗶𝗻𝗴? WebSockets keep a persistent, bi-directional TCP pipe open with zero reconnect overhead.
 ───────────────
@@ -104,7 +104,7 @@ Before hitting the database, your request checks:
 Modern web servers are stateless. They don't store your session in memory.
 Why? Because if Server A crashes, Server B can handle your next request instantly without missing a beat.
 
-**5️⃣ REAL-TIME DUALITY: REST VS. WEBSOCKETS**
+**REAL-TIME DUALITY: REST VS. WEBSOCKETS**
 • **Fetching an account profile?** Traditional synchronous HTTP request-response.
 • **Live chat, live stock ticker, or online gaming?** WebSockets keep a persistent, bi-directional TCP pipe open with zero reconnect overhead.
 ───────────────
