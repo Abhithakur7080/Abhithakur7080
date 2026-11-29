@@ -44,14 +44,6 @@
 
 </div>
 
-<br/>
-
-<p align="center">
-  <a href="https://github.com/ryo-ma/github-profile-trophy">
-    <img src="https://github-profile-trophy.vercel.app/?username=abhithakur7080&theme=radical&margin-w=4" alt="GitHub Trophies" />
-  </a>
-</p>
-
 ---
 
 ## 🧠 Core Technical Arsenal
@@ -111,11 +103,6 @@
   <img src="https://github-readme-streak-stats.herokuapp.com/?user=Abhithakur7080&theme=synthwave&hide_border=false" alt="GitHub Streak" /><br/>
   <img src="https://github-readme-stats.vercel.app/api?username=abhithakur7080&theme=synthwave&show_icons=true&locale=en" alt="GitHub Stats" /><br/>
   <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Abhithakur7080&theme=synthwave&hide_border=false&include_all_commits=true&count_private=true&layout=compact" alt="Top Languages" />
-</p>
-
-### 🔝 Top Open Source Contributions
-<p align="center">
-  <img src="https://github-contributor-stats.vercel.app/api?username=Abhithakur7080&limit=5&theme=synthwave&combine_all_yearly_contributions=true" alt="Contributor Stats" />
 </p>
 
 ### 🐍 Contribution Activity Graph
