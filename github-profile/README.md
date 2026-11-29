@@ -3,7 +3,7 @@
 </div>
 
 <h1 align="center">
-  <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&weight=600&size=28&pause=1000&color=00E5FF&center=true&vCenter=true&random=false&width=650&height=50&lines=Hi+There!+%F0%9F%91%8B+I'm+Abhijeet+Kumar;Full-Stack+Software+Engineer+%F0%9F%9A%80;React.js+%E2%80%A2+Next.js+%E2%80%A2+TypeScript+%E2%80%A2+FastAPI;Generative+AI+Integration+(Claude+%26+OpenAI);Ex-TA+React.js+%E2%80%A2+Mentored+1%2C500%2B+Engineers;Building+Production+SaaS+%26+Microfrontends" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&weight=600&size=20&pause=1000&color=00E5FF&center=true&vCenter=true&random=false&width=480&height=40&lines=Hi+There!+%F0%9F%91%8B+I'm+Abhijeet+Kumar;Full-Stack+Software+Engineer+%F0%9F%9A%80;React.js+%E2%80%A2+TypeScript+%E2%80%A2+Next.js;Generative+AI+%26+LLM+Solutions;FastAPI+%E2%80%A2+Node.js+%E2%80%A2+MongoDB;Ex-TA+%E2%80%A2+Mentored+1%2C500%2B+Devs" alt="Typing SVG" />
 </h1>
 
 <p align="center">
