@@ -2,6 +2,10 @@
 
 A comprehensive technical reference and interview guide covering foundational to advanced client-server concepts, communication protocols, scalability patterns, and security mitigations.
 
+<div align="center">
+  <img src="./client-server-architecture.gif" alt="Client-Server Architecture Animated Flow" width="100%" />
+</div>
+
 ---
 
 ## 📌 High-Level Architecture Overview

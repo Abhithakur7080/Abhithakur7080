@@ -1,6 +1,18 @@
 # 🚀 LinkedIn Viral Post: Client-Server Model & System Design
 
-> **How to use**: Copy and paste either **Option 1** (High Engagement & Reach) or **Option 2** (Cheat Sheet / High Saves) directly into LinkedIn.
+> **How to use**:
+> 1. Copy and paste either **Option 1** (High Engagement & Reach) or **Option 2** (Cheat Sheet / High Saves) directly into LinkedIn.
+> 2. **Attach the visual graphic**: Upload either:
+>    - **`client-server-model.png`** (Static High-Res 1200x850 Diagram — Best for universal mobile/desktop feed clarity)
+>    - **`client-server-model.gif`** (Animated Packet Flow Loop — Best for dynamic interactive feed visibility)
+
+---
+
+## 🎨 Visual Assets for Your Post
+
+<div align="center">
+  <img src="./client-server-model.gif" alt="Animated Client-Server Architecture" width="100%" />
+</div>
 
 ---
 

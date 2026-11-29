@@ -14,6 +14,10 @@ Welcome to the **System Design** repository index. This directory contains detai
 
 ## 🎯 Architecture Visuals
 
+<div align="center">
+  <img src="./client-server-architecture.png" alt="Client-Server Architecture Diagram" width="100%" />
+</div>
+
 ```mermaid
 graph TD
     Client["Client (Web / Mobile)"]
