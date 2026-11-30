@@ -9,6 +9,7 @@ Welcome to the **System Design** repository index. This directory contains detai
 | Module | Topic | Key Concepts | Status |
 | :--- | :--- | :--- | :--- |
 | **01** | [**Client-Server Model & Scalability**](./client-server-model.md) | Request-Response, DNS, Load Balancing, 4-Tier Caching, Stateless vs Stateful, WebSockets, Security Mitigations | ✅ Completed |
+| **02** | [**IP Addresses & Network Routing**](./ip-addresses.md) | IPv4 vs. IPv6, RFC 1918 Private IPs, NAT/PAT Gateways, L4 vs. L7 Load Balancing, DNS Resolution Chain | ✅ Completed |
 
 ---
 
