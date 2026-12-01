@@ -7,7 +7,7 @@ A comprehensive technical reference and interview guide covering IP addressing, 
 ## 🏛️ High-Level Architecture Overview
 
 <div align="center">
-  <img src="./ip-addresses.gif" alt="IP Addressing & Routing Architecture Diagram" width="100%" />
+  <img src="./ip-addresses.png" alt="IP Addressing & Routing Architecture Diagram" width="100%" />
 </div>
 
 > **Diagram Flow**:
@@ -140,6 +140,5 @@ sequenceDiagram
 
 ## 📁 Repository Links
 - **LinkedIn Post Ready Copy**: [`../linkedin/posts/ip-addresses.md`](../linkedin/posts/ip-addresses.md)
-- **High-Res Static Diagram**: [`./ip-addresses.png`](./ip-addresses.png)
-- **Animated Flow Diagram**: [`./ip-addresses.gif`](./ip-addresses.gif)
+- **High-Res Architecture Infographic**: [`./ip-addresses.png`](./ip-addresses.png)
 - **Client-Server Architecture Guide**: [`./client-server-model.md`](./client-server-model.md)

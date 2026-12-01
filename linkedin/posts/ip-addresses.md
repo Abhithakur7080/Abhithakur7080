@@ -1,17 +1,15 @@
-# 🚀 LinkedIn Viral Post: IP Addresses & Network Routing in System Design
+# 🚀 LinkedIn Post: Understanding IP Addresses in System Design
 
 > **How to use**:
 > 1. Copy **Option 1 (Direct Copy-Paste with LinkedIn-Optimized Line Spacing)** below and paste it directly into LinkedIn.
-> 2. **Attach the visual graphic**: Upload either:
->    - **`ip-addresses.png`** (Static High-Res 1480x880 Diagram — Best for universal feed clarity)
->    - **`ip-addresses.gif`** (Animated Draw.io Flow Loop — Best for dynamic interactive feed visibility)
+> 2. **Attach the visual graphic**: Upload **`ip-addresses.png`** (3200×2360 High-Res Architecture Cheat Sheet).
 
 ---
 
-## 🎨 Visual Assets for Your Post
+## 🎨 Visual Asset for Your Post
 
 <div align="center">
-  <img src="./ip-addresses.gif" alt="Animated IP Addresses Architecture" width="100%" />
+  <img src="./ip-addresses.png" alt="Understanding IP Addresses Architecture Cheat Sheet" width="100%" />
 </div>
 
 ---
