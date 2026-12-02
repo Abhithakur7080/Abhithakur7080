@@ -15,24 +15,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <!-- SEO & Performance -->
-  <title>Abhijeet Kumar | Senior Full Stack Engineer</title>
+  <title>Abhijeet Kumar | Full Stack &amp; Generative AI Engineer</title>
   <meta name="description"
-        content="Abhijeet Kumar is a Full Stack Engineer specializing in React.js, Node.js, TypeScript, and MongoDB. Explore my professional portfolio, skills, and projects." />
+        content="Abhijeet Kumar is a Full Stack & Generative AI Engineer with 2+ years of production experience building scalable React.js, Next.js, Node.js, FastAPI, and Claude/OpenAI systems." />
   <meta name="keywords"
-        content="Abhijeet Kumar, Full Stack Engineer, React Developer, Node.js Developer, Web Developer Portfolio, TypeScript, MongoDB" />
+        content="Abhijeet Kumar, Full Stack Engineer, Generative AI Engineer, React.js, Next.js, TypeScript, Node.js, FastAPI, MongoDB, Microfrontends" />
   <meta name="author" content="Abhijeet Kumar" />
-  <meta name="theme-color" content="#0f111a" />
+  <meta name="theme-color" content="#050816" />
 
   <!-- Open Graph / Social Media Meta Tags -->
-  <meta property="og:title"       content="Abhijeet Kumar | Senior Full Stack Engineer" />
-  <meta property="og:description" content="Discover Abhijeet Kumar's portfolio: A Full Stack Engineer architecting modern, scalable web applications." />
+  <meta property="og:title"       content="Abhijeet Kumar | Full Stack &amp; Generative AI Engineer" />
+  <meta property="og:description" content="Explore Abhijeet Kumar's portfolio: scalable microfrontends, high-performance APIs, and Generative AI workflows." />
   <meta property="og:type"        content="website" />
-  <meta property="og:url"         content="https://abhijeet-kumar-7080-portfolio.netlify.app" />
+  <meta property="og:url"         content="https://abhithakur7080.github.io/" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Abhijeet Kumar | Senior Full Stack Engineer" />
-  <meta name="twitter:description" content="Discover Abhijeet Kumar's portfolio: A Full Stack Engineer architecting modern, scalable web applications." />
+  <meta name="twitter:title" content="Abhijeet Kumar | Full Stack &amp; Generative AI Engineer" />
+  <meta name="twitter:description" content="Explore Abhijeet Kumar's portfolio: scalable microfrontends, high-performance APIs, and Generative AI workflows." />
 
   <!-- Premium Developer SVG Favicon -->
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='25' fill='%231a1d27' stroke='%2330364d' stroke-width='4'/%3E%3Ctext x='50' y='68' font-family='system-ui, sans-serif' font-size='55' font-weight='800' fill='%2300E5FF' text-anchor='middle'%3EA.%3C/text%3E%3C/svg%3E" type="image/svg+xml" />
@@ -79,7 +79,7 @@
       transform-style: preserve-3d;
       box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.1);
       border: 1px solid rgba(255, 255, 255, 0.05);
-      background: linear-gradient(145deg, rgba(30, 32, 44, 0.8), rgba(15, 17, 26, 0.9));
+      background: var(--card-3d-bg, linear-gradient(145deg, rgba(30, 32, 44, 0.8), rgba(15, 17, 26, 0.9)));
       backdrop-filter: blur(10px);
     }
     
@@ -160,6 +160,21 @@
         <a href="#projects"   class="nav-link">Projects</a>
         <a href="#contact"    class="nav-link">Contact</a>
       </nav>
+
+      <div class="nav-actions">
+        <button class="cmdk-trigger" id="cmdk-trigger-btn" type="button"
+                aria-label="Open developer command palette" title="Command Palette (Ctrl+K)">
+          <i class="fa-solid fa-terminal"></i>
+          <span class="cmdk-label">Command</span>
+          <kbd class="cmdk-kbd">⌘K</kbd>
+        </button>
+
+        <button class="theme-toggle" id="theme-toggle-btn" type="button"
+                aria-label="Toggle color theme" title="Toggle Dark / Light Mode">
+          <i class="fa-solid fa-sun icon-sun" aria-hidden="true"></i>
+          <i class="fa-solid fa-moon icon-moon" aria-hidden="true"></i>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -339,6 +354,36 @@
           <div class="stat-card">
             <span class="stat-number" data-target="98">0</span><span class="stat-plus">%</span>
             <span class="stat-label">Satisfaction Rating</span>
+          </div>
+        </div>
+
+        <!-- Live GitHub Telemetry Strip (GitHub API + Graceful Fallback) -->
+        <div class="github-telemetry reveal" id="github-telemetry" aria-label="Live GitHub activity telemetry">
+          <div class="gh-tel-left">
+            <span class="gh-tel-badge">
+              <i class="fa-brands fa-github"></i>
+              <span>GitHub Telemetry</span>
+              <span class="gh-live-dot" id="gh-live-dot" title="Synced with GitHub API"></span>
+            </span>
+            <span class="gh-tel-handle">@Abhithakur7080</span>
+          </div>
+          <div class="gh-tel-metrics">
+            <div class="gh-metric">
+              <span class="gh-m-val" id="gh-repos">35+</span>
+              <span class="gh-m-lbl">Public Repos</span>
+            </div>
+            <div class="gh-metric">
+              <span class="gh-m-val" id="gh-stars">25+</span>
+              <span class="gh-m-lbl">Total Stars</span>
+            </div>
+            <div class="gh-metric">
+              <span class="gh-m-val" id="gh-langs">TS · JS · Python</span>
+              <span class="gh-m-lbl">Top Languages</span>
+            </div>
+            <div class="gh-metric">
+              <span class="gh-m-val" id="gh-latest">System Design Notes</span>
+              <span class="gh-m-lbl">Latest Active</span>
+            </div>
           </div>
         </div>
 
@@ -652,6 +697,11 @@
                 Architected a full stack e-commerce web platform handling 500+ product SKUs with role-based JWT auth. Integrated Claude AI API to build an intelligent conversational recommendation engine with semantic search, lifting checkout conversions by 22%. Integrated Stripe payment webhooks with 99.9% reliability and cut API latency by 80% via RTK Query caching.
               </p>
               <p class="card-tech">React.js · TypeScript · Claude AI API · Node.js · MongoDB · Stripe · Tailwind CSS</p>
+              <div class="card-actions-bar">
+                <button class="arch-btn" type="button" data-project="bookstore">
+                  <i class="fa-solid fa-diagram-project"></i> Architecture &amp; Trade-offs
+                </button>
+              </div>
             </div>
           </article>
 
@@ -684,6 +734,11 @@
                 Engineered a video streaming web application with React.js and Node.js supporting chunked uploads for 100+ video files with 0% playback lag. Designed 10+ RESTful APIs with Express.js and MongoDB to stream video metadata and process 5,000+ interactive user actions, cutting redundant re-renders by 50% via Redux Toolkit.
               </p>
               <p class="card-tech">React.js · Node.js · Express.js · MongoDB · Redux Toolkit · Tailwind CSS</p>
+              <div class="card-actions-bar">
+                <button class="arch-btn" type="button" data-project="streamzilla">
+                  <i class="fa-solid fa-diagram-project"></i> Architecture &amp; Trade-offs
+                </button>
+              </div>
             </div>
           </article>
 
@@ -716,6 +771,11 @@
                 In this app you can find all the ecommerce related API used by backend server also you can clone and use checkout process. Features complete payment flows.
               </p>
               <p class="card-tech">React.js · Node.js · Express.js · MongoDB · Cloudinary</p>
+              <div class="card-actions-bar">
+                <button class="arch-btn" type="button" data-project="ecommerce">
+                  <i class="fa-solid fa-diagram-project"></i> Architecture &amp; Trade-offs
+                </button>
+              </div>
             </div>
           </article>
 
@@ -747,6 +807,11 @@
                 This app is the clone of google mail have much similar functionality, build by using React.js, Tailwind CSS, Firebase for real-time data sync.
               </p>
               <p class="card-tech">React.js · Tailwind CSS · Firebase · Context API</p>
+              <div class="card-actions-bar">
+                <button class="arch-btn" type="button" data-project="mail">
+                  <i class="fa-solid fa-diagram-project"></i> Architecture &amp; Trade-offs
+                </button>
+              </div>
             </div>
           </article>
 
@@ -778,6 +843,11 @@
                 This project provides users with a seamless chatting experience, featuring real-time messaging, authentication, and various other functionalities.
               </p>
               <p class="card-tech">React.js · Firebase · Redux Toolkit · SCSS</p>
+              <div class="card-actions-bar">
+                <button class="arch-btn" type="button" data-project="convo">
+                  <i class="fa-solid fa-diagram-project"></i> Architecture &amp; Trade-offs
+                </button>
+              </div>
             </div>
           </article>
 
@@ -938,20 +1008,46 @@
     </section>
 
     <!-- ─────────────────────────────────────────────────────
-         SECTION 7: DEV JOKES (FUN WIDGET)
+         SECTION 7: CURRENTLY BUILDING & ENGINEERING PRINCIPLES
          ───────────────────────────────────────────────────── -->
-    <section id="dev-jokes" class="dev-jokes-section section" aria-labelledby="jokes-heading">
+    <section id="principles" class="principles-section section" aria-labelledby="principles-heading">
       <div class="container">
-        <div class="joke-card glass-card reveal">
-          <div class="joke-header">
-            <i class="fa-solid fa-terminal"></i>
-            <h3 id="jokes-heading">Developer Humor</h3>
-          </div>
-          <div class="joke-content">
-            <p id="joke-text">Why do programmers prefer dark mode?<br><br>Because light attracts bugs.</p>
-          </div>
-          <button id="new-joke-btn" class="btn btn-secondary btn-sm">
-            <i class="fa-solid fa-shuffle"></i> Generate New Joke
+        <div class="section-header">
+          <span class="section-eyebrow"><i class="fa-solid fa-compass-drafting"></i> Craft &amp; Focus</span>
+          <h2 id="principles-heading" class="section-title reveal">Currently Building &amp; Engineering Principles</h2>
+          <p class="section-subtitle reveal">How I architect resilient systems—and what I'm exploring right now</p>
+        </div>
+
+        <div class="principles-grid">
+          <article class="principle-card glass-card reveal">
+            <div class="principle-icon"><i class="fa-solid fa-cubes"></i></div>
+            <h3>Microfrontend Boundaries</h3>
+            <p>Decoupling enterprise Vite &amp; React modules with typed contracts and RTK Query caching so teams deploy independently without regression bottlenecks.</p>
+            <span class="principle-tag">Frontend Scale</span>
+          </article>
+
+          <article class="principle-card glass-card reveal delay-1">
+            <div class="principle-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+            <h3>Production Generative AI</h3>
+            <p>Pairing FastAPI microservices with Claude &amp; OpenAI tool-calling, strict schema validation, and streaming UX for sub-second AI workflows.</p>
+            <span class="principle-tag">AI Engineering</span>
+          </article>
+
+          <article class="principle-card glass-card reveal delay-2">
+            <div class="principle-icon"><i class="fa-solid fa-diagram-project"></i></div>
+            <h3>System Design Playbooks</h3>
+            <p>Publishing visual architecture cheat sheets covering DNS resolution, RFC 1918 VPC routing, L4/L7 proxies, and distributed caching.</p>
+            <a href="https://github.com/Abhithakur7080/Abhithakur7080/tree/main/system-design"
+               target="_blank" rel="noopener noreferrer" class="principle-link">
+              Read Notes <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+          </article>
+        </div>
+
+        <div class="terminal-hint-bar reveal">
+          <span>Looking for a quick developer joke or keyboard navigation?</span>
+          <button type="button" class="inline-cmdk-btn" id="open-terminal-hint-btn">
+            Open Terminal <kbd>⌘K</kbd>
           </button>
         </div>
       </div>
@@ -970,12 +1066,12 @@
         &nbsp;·&nbsp;
         <span id="footer-year"></span>
       </p>
-      <p class="footer-sub">Building scalable web applications & delivering premium digital experiences.</p>
+      <p class="footer-sub">Building scalable web applications, microfrontends &amp; Generative AI systems.</p>
     </div>
   </footer>
 
   <!-- ════════════════════════════════════════════════════════
-       AI CHAT WIDGET
+       AI CHAT WIDGET + RECRUITER ROLE MATCHER
        ════════════════════════════════════════════════════════ -->
   <div class="chat-widget-wrapper" id="chat-widget" aria-label="AI chat widget">
 
@@ -986,33 +1082,53 @@
     </button>
 
     <div class="chat-panel" id="chat-panel"
-         role="dialog" aria-label="AI Assistant Chat" aria-modal="false" hidden>
+         role="dialog" aria-label="AI Assistant & Recruiter Matcher" aria-modal="false" hidden>
 
       <div class="chat-header">
         <div class="chat-header-info">
           <span class="online-dot" aria-hidden="true"></span>
           <div>
             <p class="chat-bot-name">Abhijeet's AI Assistant</p>
-            <p class="chat-bot-status">Powered by Local AI · Always online</p>
+            <p class="chat-bot-status">Recruiter Matcher &amp; Portfolio Q&amp;A</p>
           </div>
         </div>
-        <button class="chat-clear-btn" id="chat-clear-btn"
-                aria-label="Clear chat history" title="Clear chat"><i class="fa-solid fa-trash-can"></i></button>
+        <div class="chat-header-actions">
+          <button class="chat-jd-toggle-btn" id="chat-jd-toggle-btn" type="button"
+                  title="Paste Job Description to check role fit">
+            <i class="fa-solid fa-bullseye"></i> Match JD
+          </button>
+          <button class="chat-clear-btn" id="chat-clear-btn"
+                  aria-label="Clear chat history" title="Clear chat"><i class="fa-solid fa-trash-can"></i></button>
+        </div>
+      </div>
+
+      <!-- Collapsible Recruiter Role Matcher Panel -->
+      <div class="chat-jd-box" id="chat-jd-box" hidden>
+        <div class="jd-box-header">
+          <span><i class="fa-solid fa-briefcase"></i> Recruiter Role Matcher</span>
+          <button type="button" id="chat-jd-close" aria-label="Close JD matcher">&times;</button>
+        </div>
+        <textarea id="chat-jd-input" rows="3" placeholder="Paste any Job Description (skills, role requirements) to see Abhijeet's instant fit score & proof points..."></textarea>
+        <div class="jd-box-actions">
+          <button type="button" class="btn btn-primary btn-xs" id="chat-jd-analyze">
+            <i class="fa-solid fa-wand-magic-sparkles"></i> Analyze Fit
+          </button>
+        </div>
       </div>
 
       <div class="chat-messages" id="chat-messages"
            role="log" aria-label="Chat messages" aria-live="polite"></div>
 
       <div class="chat-suggestions" id="chat-suggestions">
+        <button class="suggestion-chip" data-question="Match role: Frontend / Next.js Engineer">Frontend Match?</button>
+        <button class="suggestion-chip" data-question="Match role: Full Stack MERN / Node.js">Full-Stack Match?</button>
+        <button class="suggestion-chip" data-question="Match role: AI / FastAPI Engineer">AI / FastAPI Match?</button>
         <button class="suggestion-chip" data-question="What are your top skills?">Top skills?</button>
-        <button class="suggestion-chip" data-question="Tell me about The Book Store project">Book Store project?</button>
-        <button class="suggestion-chip" data-question="Are you available for hire?">Available for hire?</button>
-        <button class="suggestion-chip" data-question="Tell me a dev joke">Tell me a joke!</button>
       </div>
 
       <div class="chat-input-bar">
         <textarea id="chat-input" class="chat-textarea"
-                  placeholder="Ask me anything about Abhijeet..."
+                  placeholder="Ask about skills, projects, or paste a JD..."
                   rows="1" aria-label="Type your message" maxlength="500"></textarea>
         <button class="chat-send-btn" id="chat-send-btn"
                 aria-label="Send message" disabled>
@@ -1025,6 +1141,66 @@
         </button>
       </div>
 
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════════════════
+       COMMAND PALETTE + MINI TERMINAL MODAL (Ctrl+K / Cmd+K)
+       ════════════════════════════════════════════════════════ -->
+  <div class="modal-backdrop" id="cmdk-modal" role="dialog" aria-modal="true" aria-label="Developer Command Palette" hidden>
+    <div class="cmdk-dialog">
+      <div class="cmdk-topbar">
+        <div class="cmdk-tabs" role="tablist">
+          <button type="button" class="cmdk-tab active" data-tab="palette" role="tab" aria-selected="true">
+            <i class="fa-solid fa-bolt"></i> Commands
+          </button>
+          <button type="button" class="cmdk-tab" data-tab="terminal" role="tab" aria-selected="false">
+            <i class="fa-solid fa-terminal"></i> CLI Terminal
+          </button>
+        </div>
+        <button type="button" class="modal-close-btn" id="cmdk-close-btn" aria-label="Close palette">Esc</button>
+      </div>
+
+      <!-- Palette View -->
+      <div class="cmdk-view" id="cmdk-palette-view">
+        <div class="cmdk-search-wrap">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="cmdk-search" placeholder="Type a command, section, project, or action..." autocomplete="off" />
+        </div>
+        <ul class="cmdk-list" id="cmdk-list" role="listbox"></ul>
+        <div class="cmdk-footer">
+          <span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>
+          <span><kbd>↵</kbd> Execute</span>
+          <span><kbd>Esc</kbd> Close</span>
+        </div>
+      </div>
+
+      <!-- Interactive Mini-Terminal View -->
+      <div class="cmdk-view" id="cmdk-terminal-view" hidden>
+        <div class="cli-output" id="cli-output">
+          <div class="cli-line cli-muted">Welcome to AbhijeetOS v2.4 — Type <code>help</code> to list commands (try <code>whoami</code>, <code>arch bookstore</code>, <code>theme</code>, <code>joke</code>).</div>
+        </div>
+        <div class="cli-input-row">
+          <span class="cli-prompt">abhijeet@portfolio:~$</span>
+          <input type="text" id="cli-input" placeholder="Enter command..." autocomplete="off" spellcheck="false" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════════════════
+       PROJECT ARCHITECTURE CASE STUDY MODAL
+       ════════════════════════════════════════════════════════ -->
+  <div class="modal-backdrop" id="arch-modal" role="dialog" aria-modal="true" aria-labelledby="arch-modal-title" hidden>
+    <div class="arch-dialog">
+      <div class="arch-modal-header">
+        <div>
+          <span class="arch-modal-eyebrow" id="arch-modal-eyebrow">System Architecture &amp; Trade-offs</span>
+          <h3 id="arch-modal-title">Project Architecture</h3>
+        </div>
+        <button type="button" class="modal-close-btn" id="arch-close-btn" aria-label="Close architecture modal">&times;</button>
+      </div>
+      <div class="arch-modal-body" id="arch-modal-body"></div>
     </div>
   </div>
 

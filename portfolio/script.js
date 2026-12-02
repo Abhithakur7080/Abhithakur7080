@@ -87,6 +87,7 @@ let vantaEffect = null;
 document.addEventListener("DOMContentLoaded", () => {
 
   // Initialise each feature module in order
+  initThemeToggle();
   initNavbar();
   initHamburger();
   initRevealAnimations();
@@ -100,7 +101,9 @@ document.addEventListener("DOMContentLoaded", () => {
   initFooterYear();
   initVanillaTilt();
   initSmoothScroll();
-  initDevJokes();
+  initGithubTelemetry();
+  initArchitectureModal();
+  initCommandPalette();
   initVantaBackground();
   initCustomCursor();
 
@@ -683,10 +686,41 @@ Guidelines:
       input.value = question;
       sendBtn.disabled = false;
       handleSend();
-      /* Hide suggestion chips after first use */
       suggestions.style.display = "none";
     });
   });
+
+  /* ══════════════════════════════════════════════════
+     RECRUITER JD ROLE MATCHER
+     ══════════════════════════════════════════════════ */
+  const jdToggleBtn = document.getElementById("chat-jd-toggle-btn");
+  const jdBox       = document.getElementById("chat-jd-box");
+  const jdCloseBtn  = document.getElementById("chat-jd-close");
+  const jdInput     = document.getElementById("chat-jd-input");
+  const jdAnalyze   = document.getElementById("chat-jd-analyze");
+
+  if (jdToggleBtn && jdBox && jdAnalyze && jdInput) {
+    jdToggleBtn.addEventListener("click", () => {
+      jdBox.hidden = !jdBox.hidden;
+      if (!jdBox.hidden) jdInput.focus();
+    });
+    if (jdCloseBtn) {
+      jdCloseBtn.addEventListener("click", () => { jdBox.hidden = true; });
+    }
+    jdAnalyze.addEventListener("click", async () => {
+      const jdRaw = jdInput.value.trim();
+      if (!jdRaw || isLoading) return;
+      jdBox.hidden = true;
+      jdInput.value = "";
+      appendMessage("user", `Match JD: ${jdRaw.slice(0, 120)}${jdRaw.length > 120 ? "..." : ""}`);
+      scrollToBottom();
+      const report = buildJdMatchReport(jdRaw);
+      chatHistory.push({ role: "user", content: `JD Analysis: ${jdRaw.slice(0, 80)}...` });
+      chatHistory.push({ role: "assistant", content: report });
+      saveHistory();
+      await simulateTypewriterResponse(report);
+    });
+  }
 
   /* ══════════════════════════════════════════════════
      CLEAR HISTORY
@@ -752,45 +786,81 @@ Guidelines:
   }
 
   /* ══════════════════════════════════════════════════
-     LOCAL RESPONSE GENERATOR
+     LOCAL RESPONSE GENERATOR & RECRUITER MATCHER
      ══════════════════════════════════════════════════ */
+  function buildJdMatchReport(jdText) {
+    const lower = jdText.toLowerCase();
+    const skillCatalog = [
+      { key: "react", label: "React.js" },
+      { key: "next", label: "Next.js" },
+      { key: "typescript", label: "TypeScript" },
+      { key: "javascript", label: "JavaScript (ES6+)" },
+      { key: "redux", label: "Redux Toolkit / RTK Query" },
+      { key: "node", label: "Node.js" },
+      { key: "express", label: "Express.js" },
+      { key: "fastapi", label: "FastAPI" },
+      { key: "python", label: "Python" },
+      { key: "mongo", label: "MongoDB" },
+      { key: "postgres", label: "PostgreSQL" },
+      { key: "sql", label: "SQL / RDBMS" },
+      { key: "redis", label: "Redis" },
+      { key: "docker", label: "Docker" },
+      { key: "tailwind", label: "Tailwind CSS" },
+      { key: "claude", label: "Claude AI API" },
+      { key: "openai", label: "OpenAI API" },
+      { key: "ai", label: "Generative AI Workflows" },
+      { key: "microfrontend", label: "Microfrontends" },
+      { key: "stripe", label: "Stripe / Payment Webhooks" },
+      { key: "jwt", label: "JWT / RBAC Auth" },
+      { key: "rest", label: "RESTful APIs" }
+    ];
+    const matched = skillCatalog.filter(item => lower.includes(item.key)).map(item => item.label);
+    const score = matched.length >= 5 ? "95%" : matched.length >= 3 ? "88%" : matched.length >= 1 ? "80%" : "82%";
+    const matchedLine = matched.length ? matched.join(", ") : "Core Full-Stack (React, TypeScript, Node.js, FastAPI, MongoDB)";
+
+    return `<i class='fa-solid fa-bullseye' style='color: var(--color-accent-2);'></i> <strong>Role Alignment: ${score} Match</strong>\n\n` +
+      `<strong>Matched Capabilities:</strong> ${matchedLine}\n\n` +
+      `<strong>Production Proof Points:</strong>\n` +
+      `• <strong>Groove Innovations (2+ yrs):</strong> Architected modular microfrontends, cut API latency via RTK Query, and shipped Claude/OpenAI AI pipelines.\n` +
+      `• <strong>Projects:</strong> <em>The Book Store</em> (+22% checkout lift via Claude AI, 80% faster APIs) &amp; <em>Streamzilla</em> (0% lag chunked streaming).\n` +
+      `• <strong>Leadership:</strong> Mentored 1,500+ developers with a 98% resolution score at Coding Ninjas.`;
+  }
+
   function generateLocalResponse(msg) {
+    if (msg.includes("match role:") && msg.includes("frontend")) {
+      return "<i class='fa-solid fa-palette' style='color: var(--color-accent);'></i> <strong>Frontend / Next.js Match (96%):</strong>\n\n• <strong>2+ yrs Production UI:</strong> React.js, Next.js, TypeScript, Tailwind CSS, Shadcn UI.\n• <strong>Architecture:</strong> Built microfrontends & cut redundant re-renders by 50% with Redux Toolkit + RTK Query.\n• <strong>Mentorship:</strong> Reviewed 500+ React codebases (98% rating).";
+    }
+    if (msg.includes("match role:") && msg.includes("full stack")) {
+      return "<i class='fa-solid fa-layer-group' style='color: var(--color-accent-2);'></i> <strong>Full-Stack MERN / Node Match (95%):</strong>\n\n• <strong>End-to-End Stack:</strong> React.js, TypeScript, Node.js, Express.js, MongoDB, PostgreSQL, Redis.\n• <strong>Proof:</strong> Engineered <em>The Book Store</em> (500+ SKUs, JWT RBAC, 99.9% Stripe webhooks) &amp; <em>Streamzilla</em>.";
+    }
+    if (msg.includes("match role:") && (msg.includes("ai") || msg.includes("fastapi"))) {
+      return "<i class='fa-solid fa-robot' style='color: var(--color-accent-2);'></i> <strong>Generative AI / FastAPI Match (92%):</strong>\n\n• Integrated <strong>Claude AI &amp; OpenAI APIs</strong> into production workflows at Groove Innovations.\n• Built Python / <strong>FastAPI</strong> services &amp; semantic search recommendations driving a <strong>+22% conversion lift</strong>.";
+    }
     if (msg.includes("skill") || msg.includes("tech") || msg.includes("stack") || msg.includes("know")) {
-      return "<i class='fa-solid fa-code' style='color: var(--color-accent); font-size: 1.1em;'></i> <strong>Core Stack:</strong> JavaScript, TypeScript, React, Node.js, and MongoDB.\n\n<i class='fa-solid fa-layer-group' style='color: var(--color-accent); font-size: 1.1em;'></i> <strong>Modern Tools:</strong> TailwindCSS, Vite, Vercel, Docker, and Python.\n\nAbhijeet specializes in building highly scalable, modern web applications!";
+      return `<i class='fa-solid fa-code' style='color: var(--color-accent);'></i> <strong>Technical Stack:</strong> ${CONFIG.skills}.\n\nSpecializes in modular microfrontends, high-throughput REST APIs, and Generative AI integration.`;
     }
     if (msg.includes("project") || msg.includes("work") || msg.includes("built") || msg.includes("portfolio")) {
-      return "<i class='fa-solid fa-rocket' style='color: var(--color-accent); font-size: 1.1em;'></i> Abhijeet has delivered several premium full-stack projects!\n\n<i class='fa-solid fa-cart-shopping' style='color: var(--color-accent); font-size: 1.1em;'></i> <strong>The Book Store:</strong> A comprehensive MERN e-commerce platform with Stripe integration.\n<i class='fa-solid fa-video' style='color: var(--color-accent); font-size: 1.1em;'></i> <strong>Streamzilla:</strong> A state-of-the-art streaming UI clone.\n\nPlease check the 'Projects' section above for live demos and source code.";
+      return "<i class='fa-solid fa-rocket' style='color: var(--color-accent);'></i> <strong>Featured Systems:</strong>\n\n• <strong>The Book Store:</strong> Full-stack commerce + Claude AI semantic search (+22% checkout lift, -80% latency).\n• <strong>Streamzilla:</strong> Chunked media streaming (0% lag across 100+ files).\n\nClick <em>Architecture &amp; Trade-offs</em> on any project card for deep-dive system diagrams!";
     }
-    if (msg.includes("experience") || msg.includes("job") || msg.includes("role") || msg.includes("background")) {
-      return "<i class='fa-solid fa-briefcase' style='color: var(--color-accent); font-size: 1.1em;'></i> With roughly 2+ years of professional experience, Abhijeet is an established Full Stack Web Developer. He has a proven track record of engineering responsive architectures and streamlining CI/CD deployment pipelines.";
+    if (msg.includes("experience") || msg.includes("job") || msg.includes("role") || msg.includes("background") || msg.includes("groove")) {
+      return `<i class='fa-solid fa-briefcase' style='color: var(--color-accent);'></i> <strong>Experience:</strong> ${CONFIG.experience}.\n\nDelivered 2+ years of production full-stack &amp; AI features and guided 1,500+ engineers (98% satisfaction).`;
+    }
+    if (msg.includes("education") || msg.includes("btech") || msg.includes("degree") || msg.includes("college")) {
+      return `<i class='fa-solid fa-graduation-cap' style='color: var(--color-accent);'></i> <strong>Education:</strong> ${CONFIG.education}.`;
     }
     if (msg.includes("contact") || msg.includes("email") || msg.includes("hire") || msg.includes("reach") || msg.includes("message")) {
-      return "<i class='fa-solid fa-envelope' style='color: var(--color-accent); font-size: 1.1em;'></i> We would love to hear from you!\n\nYou can reach out directly via the Contact Form at the bottom of this page, or connect with Abhijeet via LinkedIn or Email. He is currently open to new opportunities.";
+      return `<i class='fa-solid fa-envelope' style='color: var(--color-accent);'></i> Abhijeet is open to Full-Stack, Frontend, and AI Engineering opportunities!\n\nEmail: <strong>${CONFIG.ownerEmail}</strong> or use the Contact section below.`;
     }
     if (msg.includes("hi") || msg.includes("hello") || msg.includes("hey") || msg.includes("greet")) {
-      return "<i class='fa-solid fa-hand-sparkles' style='color: var(--color-accent); font-size: 1.1em;'></i> Hello! I am the automated assistant for Abhijeet Kumar.\n\nHow may I assist you today? Feel free to ask me about his technical skills, professional experience, or portfolio projects.";
-    }
-    if (msg.includes("who") || msg.includes("name") || msg.includes("you")) {
-      return "<i class='fa-solid fa-robot' style='color: var(--color-accent); font-size: 1.1em;'></i> I am a local AI assistant embedded directly within this portfolio. My purpose is to help you seamlessly explore Abhijeet Kumar's professional background and capabilities.";
+      return `<i class='fa-solid fa-hand-sparkles' style='color: var(--color-accent);'></i> Hello! Ask me about ${CONFIG.ownerName}'s tech stack, project architectures, or click <strong>Match JD</strong> above to score role fit!`;
     }
     if (msg.includes("resume") || msg.includes("cv")) {
-      return "<i class='fa-solid fa-file-pdf' style='color: var(--color-accent); font-size: 1.1em;'></i> <strong>Resume Available:</strong>\n\nYou can securely download Abhijeet's complete and up-to-date resume by clicking the designated 'Download Resume' button located in the Hero section at the top of the page.";
+      return "<i class='fa-solid fa-file-pdf' style='color: var(--color-accent);'></i> Download the ATS-ready PDF directly via <strong>Download CV</strong> in the Hero section (or press <strong>Ctrl+K</strong>).";
     }
     if (msg.includes("joke") || msg.includes("funny") || msg.includes("laugh")) {
-      const jokes = [
-        "Why do programmers prefer dark mode?\n\nBecause light attracts bugs.",
-        "How many programmers does it take to change a light bulb?\n\nNone, that's a hardware problem.",
-        "Why did the programmer quit his job?\n\nBecause he didn't get arrays.",
-        "What's a programmer's favorite hangout place?\n\nFoo Bar.",
-        "A SQL query goes into a bar, walks up to two tables and asks...\n\n'Can I join you?'",
-        "I've got a really good UDP joke to tell you...\n\nbut I don't know if you'll get it.",
-        "Why do Java programmers have to wear glasses?\n\nBecause they don't C#."
-      ];
-      const randomJoke = jokes[Math.floor(Math.random() * jokes.length)];
-      return `<i class='fa-solid fa-face-laugh-squint' style='color: var(--color-accent); font-size: 1.1em;'></i> Here's a dev joke for you:\n\n${randomJoke}`;
+      return "<i class='fa-solid fa-terminal' style='color: var(--color-accent);'></i> Why do programmers prefer dark mode? Because light attracts bugs. (Try <code>joke</code> inside the <strong>⌘K CLI Terminal</strong> for more!)";
     }
-    // Default fallback
-    return "<i class='fa-regular fa-lightbulb' style='color: var(--color-accent); font-size: 1.1em;'></i> That is an excellent inquiry! While my current local dataset is streamlined, you can find comprehensive details throughout the sections above.\n\nFor specific questions, please feel free to use the contact form to reach Abhijeet directly.";
+    return buildJdMatchReport(msg);
   }
 
   /* ══════════════════════════════════════════════════
@@ -1041,88 +1111,519 @@ function initVanillaTilt() {
 }
 
 /* ============================================================
-   14. DEV JOKES LOGIC
+   14. THEME TOGGLE (DARK <-> LIGHT PERSISTED)
    ============================================================ */
-function initDevJokes() {
-  const newJokeBtn = document.getElementById("new-joke-btn");
-  const jokeText = document.getElementById("joke-text");
-  
-  if (!newJokeBtn || !jokeText) return;
-  
-  const jokes = [
-    "Why do programmers prefer dark mode?<br><br>Because light attracts bugs.",
-    "How many programmers does it take to change a light bulb?<br><br>None, that's a hardware problem.",
-    "Why did the programmer quit his job?<br><br>Because he didn't get arrays.",
-    "What's a programmer's favorite hangout place?<br><br>Foo Bar.",
-    "A SQL query goes into a bar, walks up to two tables and asks...<br><br>'Can I join you?'",
-    "I've got a really good UDP joke to tell you...<br><br>but I don't know if you'll get it.",
-    "Why do Java programmers have to wear glasses?<br><br>Because they don't C#."
-  ];
-  
-  newJokeBtn.addEventListener("click", () => {
-    // Add small animation for smooth transition
-    jokeText.style.opacity = 0;
-    
-    setTimeout(() => {
-      let randomJoke = jokes[Math.floor(Math.random() * jokes.length)];
-      // Ensure we don't pick the same joke twice in a row
-      while (randomJoke === jokeText.innerHTML) {
-        randomJoke = jokes[Math.floor(Math.random() * jokes.length)];
-      }
-      jokeText.innerHTML = randomJoke;
-      jokeText.style.opacity = 1;
-    }, 200);
-  });
-  
-  jokeText.style.transition = "opacity 0.2s ease";
+function applyTheme(theme) {
+  const normalized = theme === "light" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", normalized);
+  document.body.setAttribute("data-theme", normalized);
+  document.body.classList.toggle("light-mode", normalized === "light");
+  document.body.classList.toggle("dark-mode", normalized === "dark");
+  try {
+    localStorage.setItem("portfolio-theme", normalized);
+  } catch { /* ignore storage restrictions */ }
+  return normalized;
+}
+
+function initThemeToggle() {
+  const btn = document.getElementById("theme-toggle-btn");
+  let initial = "dark";
+  try {
+    const saved = localStorage.getItem("portfolio-theme");
+    if (saved === "light" || saved === "dark") initial = saved;
+  } catch { /* ignore */ }
+  applyTheme(initial);
+
+  if (btn) {
+    btn.addEventListener("click", () => {
+      const current = document.body.getAttribute("data-theme") || "dark";
+      applyTheme(current === "dark" ? "light" : "dark");
+    });
+  }
 }
 
 /* ============================================================
-   15. SMOOTH SCROLL FOR NAV LINKS
-   ============================================================
-   Ensures all anchor links smoothly scroll to their target sections,
-   even on browsers where CSS scroll-behavior fails.
+   15. LIVE GITHUB TELEMETRY STRIP (WITH FALLBACK)
+   ============================================================ */
+async function initGithubTelemetry() {
+  const reposEl  = document.getElementById("gh-repos");
+  const starsEl  = document.getElementById("gh-stars");
+  const langsEl  = document.getElementById("gh-langs");
+  const latestEl = document.getElementById("gh-latest");
+  if (!reposEl || !starsEl || !langsEl || !latestEl) return;
+
+  try {
+    const [userRes, reposRes] = await Promise.all([
+      fetch("https://api.github.com/users/Abhithakur7080"),
+      fetch("https://api.github.com/users/Abhithakur7080/repos?sort=pushed&per_page=30")
+    ]);
+    if (userRes.ok) {
+      const userData = await userRes.json();
+      if (typeof userData.public_repos === "number") {
+        reposEl.textContent = String(userData.public_repos);
+      }
+    }
+    if (reposRes.ok) {
+      const repos = await reposRes.json();
+      if (Array.isArray(repos) && repos.length > 0) {
+        const stars = repos.reduce((sum, r) => sum + (r.stargazers_count || 0), 0);
+        starsEl.textContent = String(stars);
+
+        const langCounts = {};
+        repos.forEach(r => {
+          if (r.language) langCounts[r.language] = (langCounts[r.language] || 0) + 1;
+        });
+        const topLangs = Object.entries(langCounts)
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 3)
+          .map(([lang]) => lang);
+        if (topLangs.length) langsEl.textContent = topLangs.join(" · ");
+
+        const latestRepo = repos.find(r => !r.fork) || repos[0];
+        if (latestRepo && latestRepo.name) latestEl.textContent = latestRepo.name;
+      }
+    }
+  } catch {
+    /* Graceful offline/rate-limit fallback stays rendered from HTML */
+  }
+}
+
+/* ============================================================
+   16. PROJECT ARCHITECTURE CASE-STUDY MODAL
+   ============================================================ */
+const ARCH_DATA = {
+  bookstore: {
+    eyebrow: "Full-Stack Commerce + Claude AI Architecture",
+    title: "The Book Store — Under the Hood",
+    problem: "Users struggled to discover niche titles across 500+ SKUs, while repeated catalog fetches created high backend MongoDB read latency and payment webhooks needed idempotency.",
+    flow: ["React + TypeScript SPA", "RTK Query Cache", "Express REST + JWT", "Claude AI Search", "MongoDB Atlas + Stripe"],
+    tradeoffs: [
+      "Used RTK Query normalized caching with tag invalidation to slash redundant catalog API latency by 80%.",
+      "Placed Claude AI recommendation calls behind backend prompt-guardrail endpoints with response caching rather than direct client tokens.",
+      "Verified Stripe webhook signatures on raw request buffers to ensure 99.9% order-state reliability."
+    ],
+    metrics: [
+      { val: "-80%", lbl: "API Read Latency" },
+      { val: "+22%", lbl: "Checkout Conversion" },
+      { val: "99.9%", lbl: "Webhook Reliability" }
+    ],
+    github: "https://github.com/Abhithakur7080/bookstore",
+    live: "https://bookstore-1-f5z3.onrender.com"
+  },
+  streamzilla: {
+    eyebrow: "Chunked Media Pipeline & State Architecture",
+    title: "Streamzilla — Under the Hood",
+    problem: "Large video uploads stalled browser threads and naive global state triggered heavy UI re-renders across 5,000+ interactive watch events.",
+    flow: ["React Video UI", "Redux Toolkit Slices", "Express Range Streaming", "Chunked Upload API", "MongoDB Metadata Store"],
+    tradeoffs: [
+      "Implemented HTTP Byte-Range chunk streaming so playback starts immediately with 0% buffering stalls across 100+ hosted files.",
+      "Normalized Redux Toolkit entity adapters to isolate player progress ticks from catalog cards, cutting re-renders by 50%.",
+      "Separated media stream endpoints from metadata CRUD APIs so feed pagination stays fast."
+    ],
+    metrics: [
+      { val: "0%", lbl: "Playback Lag" },
+      { val: "-50%", lbl: "UI Re-renders" },
+      { val: "5,000+", lbl: "Tracked Actions" }
+    ],
+    github: "https://github.com/Abhithakur7080/Streamzilla",
+    live: "https://streamzilla.vercel.app"
+  },
+  ecommerce: {
+    eyebrow: "Modular Checkout & Media Asset Delivery",
+    title: "Ecommerce Trendbazaar — Under the Hood",
+    problem: "Needed a clean, cloneable MERN checkout service handling dynamic cart state, media uploads, and transactional order flows without storing heavy binaries inside MongoDB.",
+    flow: ["React Storefront", "Node / Express APIs", "Cloudinary Asset CDN", "MongoDB Cart & Orders", "Payment Checkout Flow"],
+    tradeoffs: [
+      "Offloaded product imagery directly to Cloudinary CDN with signed transformations rather than serving base64/binary blobs from Express.",
+      "Structured modular Express route controllers so authentication, inventory checks, and checkout webhooks remain decoupled."
+    ],
+    metrics: [
+      { val: "CDN", lbl: "Cloudinary Offload" },
+      { val: "REST", lbl: "Modular Order APIs" },
+      { val: "MERN", lbl: "End-to-End Stack" }
+    ],
+    github: "https://github.com/Abhithakur7080/ecommerce",
+    live: "https://ecommerce-trendbazaar.vercel.app"
+  },
+  mail: {
+    eyebrow: "Real-Time Inbox Synchronization",
+    title: "Google Mail Clone — Under the Hood",
+    problem: "Replicating low-latency inbox folders, thread state, and compose drafts using a lightweight client architecture without polling backend APIs.",
+    flow: ["React UI + Tailwind", "Context API Store", "Firebase Auth", "Firestore Realtime Listeners"],
+    tradeoffs: [
+      "Leveraged Firestore snapshot subscriptions so sent/received threads push instantaneously into inbox/sent views.",
+      "Used lightweight Context state for folder filtering & compose drawer state instead of heavy boilerplate."
+    ],
+    metrics: [
+      { val: "Live", lbl: "Zero-Poll Listeners" },
+      { val: "RBAC", lbl: "Firebase Auth" },
+      { val: "SPA", lbl: "Instant Transitions" }
+    ],
+    github: "https://github.com/Abhithakur7080/Google-mail-clone",
+    live: "https://google-mail-x.netlify.app"
+  },
+  convo: {
+    eyebrow: "Low-Latency Messaging State Architecture",
+    title: "Convo App — Under the Hood",
+    problem: "Multi-room real-time chat requires optimistic message rendering, unread counter synchronization, and clean auth guards.",
+    flow: ["React + SCSS UI", "Redux Toolkit Store", "Firebase Auth Guards", "Realtime Message Stream"],
+    tradeoffs: [
+      "Combined Redux Toolkit with Firebase listeners for predictable room-switching and optimistic UI feedback.",
+      "Scoped message subscriptions cleanly on room unmount to prevent memory leaks during rapid navigation."
+    ],
+    metrics: [
+      { val: "<50ms", lbl: "UI Optimistic Send" },
+      { val: "RTK", lbl: "Clean Room State" },
+      { val: "Live", lbl: "Multi-User Sync" }
+    ],
+    github: "https://github.com/Abhithakur7080/convo",
+    live: "https://convo-live.netlify.app/"
+  }
+};
+
+function openArchitectureModal(projectKey) {
+  const modal   = document.getElementById("arch-modal");
+  const eyebrow = document.getElementById("arch-modal-eyebrow");
+  const title   = document.getElementById("arch-modal-title");
+  const body    = document.getElementById("arch-modal-body");
+  const data    = ARCH_DATA[projectKey];
+  if (!modal || !data) return;
+
+  eyebrow.textContent = data.eyebrow;
+  title.textContent   = data.title;
+
+  const flowHtml = data.flow.map((step, idx) =>
+    `<span class="arch-flow-step">${step}</span>${idx < data.flow.length - 1 ? '<span class="arch-flow-arrow">→</span>' : ""}`
+  ).join("");
+
+  const metricsHtml = data.metrics.map(m =>
+    `<div class="arch-metric-box"><span class="arch-metric-val">${m.val}</span><span class="arch-metric-lbl">${m.lbl}</span></div>`
+  ).join("");
+
+  const tradeoffsHtml = data.tradeoffs.map(t => `<li>• ${t}</li>`).join("");
+
+  body.innerHTML = `
+    <div class="arch-block">
+      <h4>Problem &amp; Constraints</h4>
+      <p>${data.problem}</p>
+    </div>
+    <div class="arch-block">
+      <h4>Request &amp; Data Flow</h4>
+      <div class="arch-flow-chain">${flowHtml}</div>
+    </div>
+    <div class="arch-block">
+      <h4>Key Engineering Trade-Offs</h4>
+      <ul>${tradeoffsHtml}</ul>
+    </div>
+    <div class="arch-metrics-grid">${metricsHtml}</div>
+    <div class="arch-modal-links">
+      <a href="${data.github}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-xs">
+        <i class="fa-brands fa-github"></i> Source Code
+      </a>
+      <a href="${data.live}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-xs">
+        <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
+      </a>
+    </div>
+  `;
+
+  modal.hidden = false;
+}
+
+function initArchitectureModal() {
+  const modal    = document.getElementById("arch-modal");
+  const closeBtn = document.getElementById("arch-close-btn");
+  if (!modal) return;
+
+  document.querySelectorAll(".arch-btn[data-project]").forEach(btn => {
+    btn.addEventListener("click", () => openArchitectureModal(btn.dataset.project));
+  });
+
+  if (closeBtn) closeBtn.addEventListener("click", () => { modal.hidden = true; });
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) modal.hidden = true;
+  });
+}
+
+/* ============================================================
+   17. DEVELOPER COMMAND PALETTE (Ctrl+K / Cmd+K) & MINI-TERMINAL
+   ============================================================ */
+function initCommandPalette() {
+  const modal      = document.getElementById("cmdk-modal");
+  const triggerBtn = document.getElementById("cmdk-trigger-btn");
+  const hintBtn    = document.getElementById("open-terminal-hint-btn");
+  const closeBtn   = document.getElementById("cmdk-close-btn");
+  const searchIn   = document.getElementById("cmdk-search");
+  const listEl     = document.getElementById("cmdk-list");
+  const paletteVw  = document.getElementById("cmdk-palette-view");
+  const termVw     = document.getElementById("cmdk-terminal-view");
+  const tabs       = document.querySelectorAll(".cmdk-tab");
+  const cliIn      = document.getElementById("cli-input");
+  const cliOut     = document.getElementById("cli-output");
+  if (!modal || !searchIn || !listEl) return;
+
+  let activeTab = "palette";
+  let selectedIndex = 0;
+  const cliHistory = [];
+  let cliHistoryIdx = -1;
+
+  function scrollToSection(sel) {
+    const el = document.querySelector(sel);
+    if (!el) return;
+    const nav = document.querySelector(".navbar");
+    const offset = nav ? nav.offsetHeight : 70;
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.pageYOffset - offset, behavior: "smooth" });
+  }
+
+  const commands = [
+    { icon: "fa-sun", label: "Toggle Dark / Light Theme", hint: "Theme", run: () => document.getElementById("theme-toggle-btn")?.click() },
+    { icon: "fa-terminal", label: "Open Interactive CLI Terminal", hint: "Tab", run: () => switchTab("terminal") },
+    { icon: "fa-bullseye", label: "Open Recruiter Role & JD Matcher", hint: "AI Chat", run: () => {
+      closeModal();
+      const chatBtn = document.getElementById("chat-toggle-btn");
+      const panel   = document.getElementById("chat-panel");
+      if (panel && panel.hidden && chatBtn) chatBtn.click();
+      const jdBox = document.getElementById("chat-jd-box");
+      if (jdBox) jdBox.hidden = false;
+      document.getElementById("chat-jd-input")?.focus();
+    }},
+    { icon: "fa-diagram-project", label: "Architecture: The Book Store (Claude AI)", hint: "Case Study", run: () => openArchitectureModal("bookstore") },
+    { icon: "fa-diagram-project", label: "Architecture: Streamzilla (Chunked Video)", hint: "Case Study", run: () => openArchitectureModal("streamzilla") },
+    { icon: "fa-diagram-project", label: "Architecture: Ecommerce Trendbazaar", hint: "Case Study", run: () => openArchitectureModal("ecommerce") },
+    { icon: "fa-file-pdf", label: "Download Resume PDF", hint: "Abhijeet_Kumar_Resume.pdf", run: () => window.open("Abhijeet_Kumar_Resume.pdf", "_blank", "noopener") },
+    { icon: "fa-copy", label: "Copy Email Address", hint: CONFIG.ownerEmail, run: async () => { try { await navigator.clipboard.writeText(CONFIG.ownerEmail); } catch {} } },
+    { icon: "fa-user-tie", label: "Go to About & GitHub Telemetry", hint: "#about", run: () => scrollToSection("#about") },
+    { icon: "fa-briefcase", label: "Go to Experience Timeline", hint: "#experience", run: () => scrollToSection("#experience") },
+    { icon: "fa-graduation-cap", label: "Go to Education & Certifications", hint: "#education", run: () => scrollToSection("#education") },
+    { icon: "fa-bolt", label: "Go to Skills Matrix", hint: "#skills", run: () => scrollToSection("#skills") },
+    { icon: "fa-laptop-code", label: "Go to Projects", hint: "#projects", run: () => scrollToSection("#projects") },
+    { icon: "fa-compass-drafting", label: "Go to Principles & System Design Notes", hint: "#principles", run: () => scrollToSection("#principles") },
+    { icon: "fa-envelope-open-text", label: "Go to Contact Form", hint: "#contact", run: () => scrollToSection("#contact") }
+  ];
+
+  function switchTab(tabName) {
+    activeTab = tabName;
+    tabs.forEach(t => {
+      const isAct = t.dataset.tab === tabName;
+      t.classList.toggle("active", isAct);
+      t.setAttribute("aria-selected", String(isAct));
+    });
+    if (tabName === "palette") {
+      paletteVw.hidden = false;
+      termVw.hidden = true;
+      setTimeout(() => searchIn.focus(), 40);
+    } else {
+      paletteVw.hidden = true;
+      termVw.hidden = false;
+      setTimeout(() => cliIn?.focus(), 40);
+    }
+  }
+
+  function openModal(tab = "palette") {
+    modal.hidden = false;
+    searchIn.value = "";
+    selectedIndex = 0;
+    renderCommands("");
+    switchTab(tab);
+  }
+
+  function closeModal() {
+    modal.hidden = true;
+  }
+
+  function renderCommands(query) {
+    const q = query.trim().toLowerCase();
+    const filtered = commands.filter(c => c.label.toLowerCase().includes(q) || c.hint.toLowerCase().includes(q));
+    if (selectedIndex >= filtered.length) selectedIndex = 0;
+
+    listEl.innerHTML = filtered.length
+      ? filtered.map((cmd, idx) => `
+          <li class="cmdk-item ${idx === selectedIndex ? "active" : ""}" data-idx="${idx}" role="option">
+            <span class="cmdk-item-left"><i class="fa-solid ${cmd.icon}"></i><span>${cmd.label}</span></span>
+            <span class="cmdk-item-hint">${cmd.hint}</span>
+          </li>`).join("")
+      : `<li class="cmdk-item"><span class="cmdk-item-left"><i class="fa-solid fa-circle-info"></i><span>No matching commands — switch to CLI Terminal tab!</span></span></li>`;
+
+    listEl.querySelectorAll(".cmdk-item[data-idx]").forEach(item => {
+      item.addEventListener("click", () => {
+        const chosen = filtered[Number(item.dataset.idx)];
+        if (chosen) {
+          if (chosen.hint !== "Tab") closeModal();
+          chosen.run();
+        }
+      });
+    });
+    return filtered;
+  }
+
+  let currentFiltered = renderCommands("");
+  searchIn.addEventListener("input", () => {
+    selectedIndex = 0;
+    currentFiltered = renderCommands(searchIn.value);
+  });
+
+  searchIn.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      if (currentFiltered.length) selectedIndex = (selectedIndex + 1) % currentFiltered.length;
+      currentFiltered = renderCommands(searchIn.value);
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      if (currentFiltered.length) selectedIndex = (selectedIndex - 1 + currentFiltered.length) % currentFiltered.length;
+      currentFiltered = renderCommands(searchIn.value);
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      const chosen = currentFiltered[selectedIndex];
+      if (chosen) {
+        if (chosen.hint !== "Tab") closeModal();
+        chosen.run();
+      }
+    }
+  });
+
+  /* CLI Terminal Handler */
+  const jokes = [
+    "Why do programmers prefer dark mode? Because light attracts bugs.",
+    "A SQL query walks into a bar, walks up to two tables and asks: 'Can I join you?'",
+    "I'd tell you a UDP joke, but you might not get it.",
+    "Why did the programmer quit? Because he didn't get arrays."
+  ];
+
+  function printCli(text, cls = "") {
+    if (!cliOut) return;
+    const div = document.createElement("div");
+    div.className = `cli-line ${cls}`.trim();
+    div.textContent = text;
+    cliOut.appendChild(div);
+    cliOut.scrollTop = cliOut.scrollHeight;
+  }
+
+  if (cliIn) {
+    cliIn.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowUp" && cliHistory.length) {
+        e.preventDefault();
+        cliHistoryIdx = Math.min(cliHistory.length - 1, cliHistoryIdx + 1);
+        cliIn.value = cliHistory[cliHistory.length - 1 - cliHistoryIdx];
+        return;
+      }
+      if (e.key === "ArrowDown" && cliHistoryIdx > -1) {
+        e.preventDefault();
+        cliHistoryIdx -= 1;
+        cliIn.value = cliHistoryIdx >= 0 ? cliHistory[cliHistory.length - 1 - cliHistoryIdx] : "";
+        return;
+      }
+      if (e.key !== "Enter") return;
+
+      const raw = cliIn.value.trim();
+      cliIn.value = "";
+      if (!raw) return;
+      cliHistory.push(raw);
+      cliHistoryIdx = -1;
+      printCli(`abhijeet@portfolio:~$ ${raw}`, "cli-cmd");
+
+      const parts = raw.toLowerCase().split(/\s+/);
+      const cmd = parts[0];
+      const arg = parts[1] || "";
+
+      switch (cmd) {
+        case "help":
+          printCli("Commands: whoami | skills | experience | education | projects | arch <name> | theme | joke | contact | clear | exit");
+          break;
+        case "whoami":
+          printCli(`${CONFIG.ownerName} — ${CONFIG.ownerRole} (2+ yrs experience, Groove Innovations | Coding Ninjas TA 98% rating).`);
+          break;
+        case "skills":
+          printCli(CONFIG.skills);
+          break;
+        case "experience":
+          printCli(CONFIG.experience);
+          break;
+        case "education":
+          printCli(CONFIG.education);
+          break;
+        case "projects":
+          printCli("bookstore, streamzilla, ecommerce, mail, convo  -->  Run 'arch bookstore' to inspect system design.");
+          break;
+        case "arch":
+          if (ARCH_DATA[arg]) {
+            closeModal();
+            openArchitectureModal(arg);
+          } else {
+            printCli("Usage: arch <bookstore|streamzilla|ecommerce|mail|convo>");
+          }
+          break;
+        case "theme":
+          document.getElementById("theme-toggle-btn")?.click();
+          printCli(`Switched theme to: ${document.body.getAttribute("data-theme")}`);
+          break;
+        case "joke":
+          printCli(jokes[Math.floor(Math.random() * jokes.length)]);
+          break;
+        case "contact":
+          printCli(`Email: ${CONFIG.ownerEmail} | GitHub: ${CONFIG.github}`);
+          break;
+        case "clear":
+          if (cliOut) cliOut.innerHTML = "";
+          break;
+        case "exit":
+          closeModal();
+          break;
+        default:
+          printCli(`Command not found: ${cmd}. Type 'help' for available commands.`, "cli-muted");
+      }
+    });
+  }
+
+  tabs.forEach(t => t.addEventListener("click", () => switchTab(t.dataset.tab)));
+  if (triggerBtn) triggerBtn.addEventListener("click", () => openModal("palette"));
+  if (hintBtn) hintBtn.addEventListener("click", () => openModal("terminal"));
+  if (closeBtn) closeBtn.addEventListener("click", closeModal);
+  modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+
+  document.addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      if (modal.hidden) openModal("palette");
+      else closeModal();
+    } else if (e.key === "Escape") {
+      if (!modal.hidden) closeModal();
+      const archM = document.getElementById("arch-modal");
+      if (archM && !archM.hidden) archM.hidden = true;
+    }
+  });
+}
+
+/* ============================================================
+   18. SMOOTH SCROLL FOR NAV LINKS
    ============================================================ */
 function initSmoothScroll() {
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
       const targetId = this.getAttribute('href');
       if (targetId === '#') return;
-      
       const targetElement = document.querySelector(targetId);
       if (targetElement) {
         e.preventDefault();
-        
-        // Get dynamic navbar height (fallback to 70px if missing)
         const navbar = document.querySelector('.navbar');
         const navHeight = navbar ? navbar.offsetHeight : 70;
-        
-        // Calculate precise scroll position
         const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - navHeight;
-        
-        window.scrollTo({
-          top: targetPosition,
-          behavior: 'smooth'
-        });
+        window.scrollTo({ top: targetPosition, behavior: 'smooth' });
       }
     });
   });
 }
 
 /* ============================================================
-   15. CUSTOM ANIMATED CURSOR
+   19. CUSTOM ANIMATED CURSOR
    ============================================================ */
 function initCustomCursor() {
   const cursor = document.querySelector('.custom-cursor');
   if (!cursor) return;
-  
+
   let mouseX = window.innerWidth / 2;
   let mouseY = window.innerHeight / 2;
-  
-  // Hide until first move
   cursor.style.opacity = 0;
   let hasMoved = false;
-  
+
   document.addEventListener('mousemove', (e) => {
     if (!hasMoved) {
       cursor.style.opacity = 1;
@@ -1132,22 +1633,15 @@ function initCustomCursor() {
     mouseY = e.clientY;
   });
 
-  // Use requestAnimationFrame + translate3d for buttery-smooth hardware acceleration
   const updateCursor = () => {
-    // The -1 offsets align the visual tip of the glowing SVG perfectly with the real mouse hit-target
     cursor.style.transform = `translate3d(${mouseX - 1}px, ${mouseY - 1}px, 0)`;
     requestAnimationFrame(updateCursor);
   };
   requestAnimationFrame(updateCursor);
-  
-  // Add hover effects for interactive elements
-  const hoverElements = document.querySelectorAll('a, button, .project-card, .skill-bar-item, .contact-card, .theme-toggle, .hamburger, .card-link-btn, .filter-btn');
+
+  const hoverElements = document.querySelectorAll('a, button, .project-card, .skill-bar-item, .contact-card, .theme-toggle, .hamburger, .card-link-btn, .filter-btn, .arch-btn, .cmdk-trigger');
   hoverElements.forEach(el => {
-    el.addEventListener('mouseenter', () => {
-      cursor.classList.add('hover');
-    });
-    el.addEventListener('mouseleave', () => {
-      cursor.classList.remove('hover');
-    });
+    el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+    el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
   });
 }
