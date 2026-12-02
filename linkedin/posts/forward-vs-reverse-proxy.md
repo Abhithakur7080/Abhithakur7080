@@ -3,7 +3,7 @@
 > **Why This Post Is Engineered for Maximum Reach**:
 > - **2-Line Above-the-Fold Hook**: Punchy contrast (`One hides YOU. The other hides YOUR SERVERS.`) drives high `"See more"` click-through rate.
 > - **Compact ~1,500-Char Format**: High reader completion rate + high dwell time on the **3200×2360 infographic**.
-> - **Bookmark Trigger + 4 Targeted Hashtags**: Explicit `"Save the cheat sheet"` callout + 4 clean niche tags avoids LinkedIn's >5-tag spam filter.
+> - **Bookmark Trigger + High-Reach Discovery Hashtags**: Explicit `"Save the cheat sheet"` callout paired with broad developer, architecture, and interview discovery hashtags.
 > - **Zero Outbound Links in Body**: Paste the GitHub guide link in your **first comment** right after publishing so feed reach is never throttled.
 
 ---
@@ -62,7 +62,7 @@ Need server security, caching & scaling? → 𝗥𝗲𝘃𝗲𝗿𝘀𝗲 𝗣�
 In production, where do you prefer running SSL termination & rate limiting: at the 𝗖𝗹𝗼𝘂𝗱𝗳𝗹𝗮𝗿𝗲/𝗖𝗗𝗡 𝗲𝗱𝗴𝗲 or inside 𝗡𝗚𝗜𝗡𝗫 / 𝗛𝗔𝗣𝗿𝗼𝘅𝘆? 👇
 
 
-#SystemDesign #BackendEngineering #CloudArchitecture #SoftwareEngineering
+#SystemDesign #BackendEngineering #CloudArchitecture #SoftwareEngineering #WebDevelopment #DevOps #Networking #CodingInterview #TechInterview #Nginx #Cloudflare #Developers #Architecture #Tech
 ```
 
 ---
@@ -122,5 +122,5 @@ Need server security, caching & scaling? → **Reverse Proxy** (NGINX / HAProxy 
 In production, where do you prefer running SSL termination & rate limiting: at the **Cloudflare/CDN edge** or inside **NGINX / HAProxy**? 👇
 
 
-#SystemDesign #BackendEngineering #CloudArchitecture #SoftwareEngineering
+#SystemDesign #BackendEngineering #CloudArchitecture #SoftwareEngineering #WebDevelopment #DevOps #Networking #CodingInterview #TechInterview #Nginx #Cloudflare #Developers #Architecture #Tech
 ```
