@@ -74,7 +74,7 @@ Before your next blue-green deployment or cloud migration: lower your TTL ahead 
 What is the worst DNS TTL propagation or outage story you have seen in production? 👇
 
 
-#SystemDesign #DNS #Networking #CloudArchitecture #SiteReliability #BackendEngineering #SoftwareEngineering
+#SystemDesign #DNS #Networking #CloudArchitecture #SiteReliability #BackendEngineering #SoftwareEngineering #WebDevelopment #DevOps #CyberSecurity #Cloudflare #CodingInterview #TechInterview #Developers #Architecture #Tech
 ```
 
 ---
@@ -139,5 +139,5 @@ Before your next blue-green deployment or cloud migration: lower your TTL ahead 
 What is the worst DNS TTL propagation or outage story you have seen in production? 👇
 
 
-#SystemDesign #DNS #Networking #CloudArchitecture #SiteReliability #BackendEngineering #SoftwareEngineering
+#SystemDesign #DNS #Networking #CloudArchitecture #SiteReliability #BackendEngineering #SoftwareEngineering #WebDevelopment #DevOps #CyberSecurity #Cloudflare #CodingInterview #TechInterview #Developers #Architecture #Tech
 ```
