@@ -95,7 +95,7 @@ Don't recite definitions. Use this 3-part formula:
 Which layer do you see teams misconfigure most in cloud setups: 𝗩𝗣𝗖 𝘀𝘂𝗯𝗻𝗲𝘁𝘁𝗶𝗻𝗴 / 𝗡𝗔𝗧, 𝗗𝗡𝗦 𝗧𝗧𝗟 𝗰𝗮𝗰𝗵𝗶𝗻𝗴, or 𝗟𝟰 𝘃𝘀 𝗟𝟳 𝗿𝗼𝘂𝘁𝗶𝗻𝗴? 👇
 
 
-#SystemDesign #CloudArchitecture #Networking #BackendEngineering #AWS #DevOps #SoftwareEngineering
+#SystemDesign #CloudArchitecture #Networking #BackendEngineering #AWS #DevOps #SoftwareEngineering #WebDevelopment #IPv4 #IPv6 #LoadBalancing #CodingInterview #TechInterview #Developers #CloudComputing #Tech
 ```
 
 ---
@@ -181,5 +181,5 @@ Don't recite definitions. Use this 3-part formula:
 Which layer do you see teams misconfigure most in cloud setups: **VPC subnetting / NAT**, **DNS TTL caching**, or **L4 vs L7 routing**? 👇
 
 
-#SystemDesign #CloudArchitecture #Networking #BackendEngineering #AWS #DevOps #SoftwareEngineering
+#SystemDesign #CloudArchitecture #Networking #BackendEngineering #AWS #DevOps #SoftwareEngineering #WebDevelopment #IPv4 #IPv6 #LoadBalancing #CodingInterview #TechInterview #Developers #CloudComputing #Tech
 ```
