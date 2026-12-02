@@ -12,6 +12,7 @@ Welcome to the **System Design** repository index. This directory contains detai
 | **02** | [**IP Addresses & Network Routing**](./ip-addresses.md) | IPv4 vs. IPv6, RFC 1918 Private IPs, NAT/PAT Gateways, L4 vs. L7 Load Balancing, DNS Resolution Chain | ✅ Completed |
 | **03** | [**How DNS Works & Name Resolution**](./how-dns-works.md) | 10-Step Resolution Flow, Recursive vs. Authoritative, 3-Tier Caching, TTL, DNS Load Balancing, DNSSEC / DoH | ✅ Completed |
 | **04** | [**Forward Proxy vs. Reverse Proxy**](./forward-vs-reverse-proxy.md) | Client Anonymity vs. Origin Shield, SSL Termination, DDoS Mitigation, Load Balancing, Cloudflare vs. NGINX vs. HAProxy | ✅ Completed |
+| **05** | [**Introduction to Load Balancing**](./introduction-to-load-balancing.md) | Single-Server Bottlenecks, Vertical vs. Horizontal Scaling, Single Entry Point, Health Checks & Failover, 3-Stage Evolution | ✅ Completed |
 
 ---
 
