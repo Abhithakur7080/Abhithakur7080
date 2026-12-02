@@ -13,6 +13,7 @@ Welcome to the **System Design** repository index. This directory contains detai
 | **03** | [**How DNS Works & Name Resolution**](./how-dns-works.md) | 10-Step Resolution Flow, Recursive vs. Authoritative, 3-Tier Caching, TTL, DNS Load Balancing, DNSSEC / DoH | ✅ Completed |
 | **04** | [**Forward Proxy vs. Reverse Proxy**](./forward-vs-reverse-proxy.md) | Client Anonymity vs. Origin Shield, SSL Termination, DDoS Mitigation, Load Balancing, Cloudflare vs. NGINX vs. HAProxy | ✅ Completed |
 | **05** | [**Introduction to Load Balancing**](./introduction-to-load-balancing.md) | Single-Server Bottlenecks, Vertical vs. Horizontal Scaling, Single Entry Point, Health Checks & Failover, 3-Stage Evolution | ✅ Completed |
+| **06** | [**API Gateway Architecture**](./api-gateway.md) | Layer 7 Control Tower, Gateway vs. Load Balancer, JWT/OAuth2/mTLS, Token/Leaky Bucket Rate Limiting, Per-Route Caching, HA | ✅ Completed |
 
 ---
 
