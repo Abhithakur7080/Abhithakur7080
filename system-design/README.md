@@ -14,6 +14,7 @@ Welcome to the **System Design** repository index. This directory contains detai
 | **04** | [**Forward Proxy vs. Reverse Proxy**](./forward-vs-reverse-proxy.md) | Client Anonymity vs. Origin Shield, SSL Termination, DDoS Mitigation, Load Balancing, Cloudflare vs. NGINX vs. HAProxy | ✅ Completed |
 | **05** | [**Introduction to Load Balancing**](./introduction-to-load-balancing.md) | Single-Server Bottlenecks, Vertical vs. Horizontal Scaling, Single Entry Point, Health Checks & Failover, 3-Stage Evolution | ✅ Completed |
 | **06** | [**API Gateway Architecture**](./api-gateway.md) | Layer 7 Control Tower, Gateway vs. Load Balancer, JWT/OAuth2/mTLS, Token/Leaky Bucket Rate Limiting, Per-Route Caching, HA | ✅ Completed |
+| **07** | [**Content Delivery Network (CDN)**](./cdn.md) | Origin vs. Edge PoPs, Cache Hit/Miss, TTL & Invalidation, Brotli/WebP Optimization, Anycast DDoS & TLS Offloading, ABR Video | ✅ Completed |
 
 ---
 
